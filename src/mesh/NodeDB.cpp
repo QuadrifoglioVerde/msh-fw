@@ -380,17 +380,6 @@ bool meshtastic_NodeDatabase_callback(pb_istream_t *istream, pb_ostream_t *ostre
                         e.position = v;
                     });
 #endif
-#if !MESHTASTIC_EXCLUDE_POSITIONDB
-            if (s_encodePositionsSource)
-                return encodeSatelliteMap<meshtastic_NodePositionEntry>(
-                    ostream, iter, meshtastic_NodePositionEntry_fields, *s_encodePositionsSource,
-                    [](meshtastic_NodePositionEntry &e, NodeNum num, const meshtastic_PositionLite &v)
-                    {
-                        e.num = num;
-                        e.has_position = true;
-                        e.position = v;
-                    });
-#endif
             const auto *vec = static_cast<const std::vector<meshtastic_NodePositionEntry> *>(iter->pData);
             for (const auto &item : *vec)
             {
@@ -434,17 +423,6 @@ bool meshtastic_NodeDatabase_callback(pb_istream_t *istream, pb_ostream_t *ostre
                         e.device_metrics = v;
                     });
 #endif
-#if !MESHTASTIC_EXCLUDE_TELEMETRYDB
-            if (s_encodeTelemetrySource)
-                return encodeSatelliteMap<meshtastic_NodeTelemetryEntry>(
-                    ostream, iter, meshtastic_NodeTelemetryEntry_fields, *s_encodeTelemetrySource,
-                    [](meshtastic_NodeTelemetryEntry &e, NodeNum num, const meshtastic_DeviceMetrics &v)
-                    {
-                        e.num = num;
-                        e.has_device_metrics = true;
-                        e.device_metrics = v;
-                    });
-#endif
             const auto *vec = static_cast<const std::vector<meshtastic_NodeTelemetryEntry> *>(iter->pData);
             for (const auto &item : *vec)
             {
@@ -477,17 +455,6 @@ bool meshtastic_NodeDatabase_callback(pb_istream_t *istream, pb_ostream_t *ostre
     {
         if (ostream)
         {
-#if !MESHTASTIC_EXCLUDE_STATUSDB
-            if (s_encodeStatusSource)
-                return encodeSatelliteMap<meshtastic_NodeStatusEntry>(
-                    ostream, iter, meshtastic_NodeStatusEntry_fields, *s_encodeStatusSource,
-                    [](meshtastic_NodeStatusEntry &e, NodeNum num, const meshtastic_StatusMessage &v)
-                    {
-                        e.num = num;
-                        e.has_status = true;
-                        e.status = v;
-                    });
-#endif
 #if !MESHTASTIC_EXCLUDE_STATUSDB
             if (s_encodeStatusSource)
                 return encodeSatelliteMap<meshtastic_NodeStatusEntry>(
@@ -595,38 +562,6 @@ void NodeDB::armNodeDatabaseDecodeTargets()
 #if !MESHTASTIC_EXCLUDE_STATUSDB
     nodeStatus.clear();
     s_decodeStatusTarget = &nodeStatus;
-#endif
-}
-
-void NodeDB::armNodeDatabaseEncodeSources()
-{
-#if !MESHTASTIC_EXCLUDE_POSITIONDB
-    s_encodePositionsSource = &nodePositions;
-#endif
-#if !MESHTASTIC_EXCLUDE_TELEMETRYDB
-    s_encodeTelemetrySource = &nodeTelemetry;
-#endif
-#if !MESHTASTIC_EXCLUDE_ENVIRONMENTDB
-    s_encodeEnvironmentSource = &nodeEnvironment;
-#endif
-#if !MESHTASTIC_EXCLUDE_STATUSDB
-    s_encodeStatusSource = &nodeStatus;
-#endif
-}
-
-void NodeDB::disarmNodeDatabaseEncodeSources()
-{
-#if !MESHTASTIC_EXCLUDE_POSITIONDB
-    s_encodePositionsSource = nullptr;
-#endif
-#if !MESHTASTIC_EXCLUDE_TELEMETRYDB
-    s_encodeTelemetrySource = nullptr;
-#endif
-#if !MESHTASTIC_EXCLUDE_ENVIRONMENTDB
-    s_encodeEnvironmentSource = nullptr;
-#endif
-#if !MESHTASTIC_EXCLUDE_STATUSDB
-    s_encodeStatusSource = nullptr;
 #endif
 }
 

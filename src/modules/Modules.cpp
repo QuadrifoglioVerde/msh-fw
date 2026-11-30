@@ -138,7 +138,8 @@ static void warnUnreadCommandSensors()
 {
     unsigned environment = 0;
     unsigned airQuality = 0;
-    for (const auto &sensor : portduino_config.command_sensors) {
+    for (const auto &sensor : portduino_config.command_sensors)
+    {
         if (CommandSensorFields::messageFor(sensor.type) == CommandSensorFields::Message::AirQuality)
             airQuality++;
         else
@@ -314,13 +315,7 @@ void setupModules()
         new PowerTelemetryModule();
     }
 #endif
-<<<<<<< HEAD
 #if HAS_SERIAL_MODULE && !MESHTASTIC_EXCLUDE_SERIAL
-=======
-#if (defined(ARCH_ESP32) || defined(ARCH_NRF52) || defined(ARCH_RP2040) || defined(ARCH_STM32WL)) && \
-    !defined(CONFIG_IDF_TARGET_ESP32S2) && !defined(CONFIG_IDF_TARGET_ESP32C3)
-#if !MESHTASTIC_EXCLUDE_SERIAL
->>>>>>> origin/qv-upravy-v2.8.2b
     if (moduleConfig.has_serial && moduleConfig.serial.enabled &&
         config.display.displaymode != meshtastic_Config_DisplayConfig_DisplayMode_COLOR)
     {

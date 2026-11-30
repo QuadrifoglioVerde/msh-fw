@@ -10,5 +10,6 @@
   },
   "[powershell]": {
     "editor.defaultFormatter": "ms-vscode.powershell"
-  }
+  },
+  "cmake.sourceDirectory": "C:/Users/prv01jv/Documents/GIT/msh-fw/.dummy"
 }

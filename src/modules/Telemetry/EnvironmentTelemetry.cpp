@@ -314,9 +314,12 @@ void EnvironmentTelemetryModule::i2cScanFinished(ScanI2C *i2cScanner)
 #if ARCH_PORTDUINO
     // Not an I2C device.
     commandSensor = new CommandSensor(CommandSensorFields::Message::Environment);
-    if (commandSensor->initDevice(nullptr, nullptr)) {
+    if (commandSensor->initDevice(nullptr, nullptr))
+    {
         sensors.push_front(commandSensor);
-    } else {
+    }
+    else
+    {
         delete commandSensor;
         commandSensor = nullptr;
     }
@@ -790,16 +793,12 @@ bool EnvironmentTelemetryModule::getEnvironmentTelemetry(meshtastic_Telemetry *m
     m->which_variant = meshtastic_Telemetry_environment_metrics_tag;
     m->variant.environment_metrics = meshtastic_EnvironmentMetrics_init_zero;
 
-<<<<<<< HEAD
-    for (TelemetrySensor *sensor : sensors) {
+    for (TelemetrySensor *sensor : sensors)
+    {
 #if ARCH_PORTDUINO
         if (sensor == commandSensor)
             continue;
 #endif
-=======
-    for (TelemetrySensor *sensor : sensors)
-    {
->>>>>>> origin/qv-upravy-v2.8.2b
         get_metrics = sensor->getMetrics(m); // avoid short-circuit evaluation rules
         valid = valid || get_metrics;
         hasSensor = true;
@@ -849,7 +848,8 @@ bool EnvironmentTelemetryModule::getEnvironmentTelemetry(meshtastic_Telemetry *m
     }
 #endif
 #if ARCH_PORTDUINO
-    if (commandSensor) {
+    if (commandSensor)
+    {
         get_metrics = commandSensor->getMetrics(m);
         valid = valid || get_metrics;
         hasSensor = true;
